@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Promotional Campaign</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0052cc 0%, #003d99 100%);
+            color: #ffffff;
+            padding: 50px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .promo-banner {
+            background: linear-gradient(135deg, #0052cc 0%, #003d99 100%);
+            color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .promo-banner h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .discount-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.3);
+            padding: 15px 25px;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .countdown {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #0052cc;
+            color: #ffffff;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 700;
+            margin: 15px 0;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #003d99;
+        }
+
+        .content h2 {
+            color: #333;
+            font-size: 22px;
+            margin-bottom: 15px;
+            margin-top: 25px;
+            font-weight: 600;
+        }
+
+        .content p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .product-card {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .product-card:hover {
+            border-color: #f5576c;
+        }
+
+        .product-card img {
+            width: 100%;
+            max-height: 150px;
+            object-fit: cover;
+            border-radius: 3px;
+            margin-bottom: 10px;
+        }
+
+        .product-card h4 {
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            color: #0052cc;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .features-list li {
+            padding: 10px 0 10px 30px;
+            position: relative;
+            color: #555;
+        }
+
+        .features-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #f5576c;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .code-box {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 3px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .promo-code {
+            background-color: #ffffff;
+            padding: 10px 15px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #f5576c;
+            margin: 10px 0;
+        }
+
+        .divider {
+            border: 0;
+            border-top: 1px solid #e2e8f0;
+            margin: 30px 0;
+        }
+
+        .footer {
+            background-color: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .footer p {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 8px;
+        }
+
+        .footer a {
+            color: #0052cc;
+            text-decoration: none;
+        }
+
+        @media only screen and (max-width: 600px) {
+            .email-container {
+                width: 100%;
+                margin: 0;
+            }
+
+            .content {
+                padding: 20px 15px;
+            }
+
+            .header {
+                padding: 30px 15px;
+            }
+
+            .header h1 {
+                font-size: 26px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-button {
+                display: block;
+                text-align: center;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>{{CAMPAIGN_TITLE}}</h1>
+            <p>{{CAMPAIGN_SUBTITLE}}</p>
+        </div>
+
+        <!-- Promo Banner -->
+        <div style="padding: 0 30px; padding-top: 20px;">
+            <div class="promo-banner">
+                <h2>{{PROMO_HEADLINE}}</h2>
+                <div class="discount-badge">{{DISCOUNT_TEXT}}</div>
+                <div class="countdown">⏰ Offer expires in {{HOURS_REMAINING}} hours</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <p>{{INTRO_MESSAGE}}</p>
+
+            <a href="{{SHOP_URL}}" class="cta-button">{{BUTTON_TEXT}}</a>
+
+            <!-- Product Highlights -->
+            <h2>Featured Products</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <h4>{{PRODUCT_1_NAME}}</h4>
+                    <div class="product-price">{{PRODUCT_1_PRICE}}</div>
+                </div>
+                <div class="product-card">
+                    <h4>{{PRODUCT_2_NAME}}</h4>
+                    <div class="product-price">{{PRODUCT_2_PRICE}}</div>
+                </div>
+                <div class="product-card">
+                    <h4>{{PRODUCT_3_NAME}}</h4>
+                    <div class="product-price">{{PRODUCT_3_PRICE}}</div>
+                </div>
+                <div class="product-card">
+                    <h4>{{PRODUCT_4_NAME}}</h4>
+                    <div class="product-price">{{PRODUCT_4_PRICE}}</div>
+                </div>
+            </div>
+
+            <!-- Key Features -->
+            <h2>Why Our Customers Love This Offer</h2>
+            <ul class="features-list">
+                <li>{{BENEFIT_1}}</li>
+                <li>{{BENEFIT_2}}</li>
+                <li>{{BENEFIT_3}}</li>
+                <li>{{BENEFIT_4}}</li>
+            </ul>
+
+            <!-- Promo Code -->
+            <div class="code-box">
+                <p style="margin: 0 0 10px 0; color: #856404;"><strong>Use Promo Code:</strong></p>
+                <div class="promo-code">{{PROMO_CODE}}</div>
+                <p style="margin: 10px 0 0 0; font-size: 11px; color: #856404;">Valid on {{PROMO_VALIDITY}}</p>
+            </div>
+
+            <hr class="divider">
+
+            <p style="text-align: center; color: #999; font-size: 12px;">
+                This is a limited-time offer. {{OFFER_TERMS}}
+            </p>
+
+            <a href="{{SHOP_URL}}" class="cta-button">Shop Now</a>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>&copy; 2025 CODEBYHWEB. All rights reserved.</p>
+            <p style="margin-top: 15px;">
+                <a href="{{UNSUBSCRIBE_URL}}">Unsubscribe</a> | 
+                <a href="{{PREFERENCE_CENTER_URL}}">Manage Preferences</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

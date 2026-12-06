@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Account Security Tips</title>
+<style>
+  body{font-family:Verdana,Geneva,sans-serif;background:#eef4fb;margin:0}
+  .card{max-width:600px;margin:28px auto;background:#fff;border-radius:10px;overflow:hidden;border-top:6px solid #0b69d4}
+  .header{padding:22px 26px}
+  .header h2{margin:0;color:#0b69d4}
+  .content{padding:18px 26px;color:#333}
+  .tip{margin-bottom:14px}
+  .tip-title{font-weight:700;color:#0b2b46}
+  .footer{background:#f5f9ff;padding:14px 18px;color:#6b7280;font-size:13px;text-align:center}
+  .cta{display:flex;justify-content:center;padding:18px}
+  .button{background:#0b69d4;color:#fff;padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <h2>Keep Your Account Secure</h2>
+      <p style="margin-top:8px;color:#475569;font-size:13px">Simple steps to protect your information.</p>
+    </div>
+    <div class="content">
+      <div class="tip"><div class="tip-title">Enable Two-Factor Authentication</div><div style="color:#556">Add an extra layer by enabling 2FA in settings.</div></div>
+      <div class="tip"><div class="tip-title">Use a Strong Password</div><div style="color:#556">Avoid reused passwords; use a password manager.</div></div>
+      <div class="tip"><div class="tip-title">Recognize Phishing</div><div style="color:#556">We will never ask for your password by email.</div></div>
+      <div class="tip"><div class="tip-title">Review Account Activity</div><div style="color:#556">Check recent devices and sessions for anything unfamiliar.</div></div>
+    </div>
+    <div class="cta"><a href="{{SECURITY_SETTINGS_URL}}" class="button">Review Security Settings</a></div>
+    <div class="footer">Questions? Contact <a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a> • <a href="{{UNSUBSCRIBE_URL}}">Unsubscribe</a></div>
+  </div>
+</body>
+</html>

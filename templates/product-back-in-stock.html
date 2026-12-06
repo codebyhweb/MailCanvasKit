@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Back In Stock</title>
+<style>
+ body{font-family:Arial,Helvetica,sans-serif;background:#f8fafc;margin:0}
+ .wrap{max-width:680px;margin:30px auto;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(2,6,23,.06)}
+ .hero{display:flex;gap:20px;align-items:center;padding:22px}
+ .img{flex:0 0 120px}
+ .img img{width:120px;border-radius:8px}
+ .info{flex:1}
+ .title{color:#0b2540;font-weight:800;font-size:18px}
+ .price{color:#0066cc;font-weight:700;margin-top:6px}
+ .cta{padding:18px;text-align:center}
+ .btn{background:#0066cc;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:700}
+ .foot{background:#fbfeff;padding:12px;text-align:center;color:#94a3b8}
+</style>
+</head>
+<body>
+ <div class="wrap">
+   <div class="hero">
+     <div class="img"><img src="{{PRODUCT_IMAGE_URL}}" alt="{{PRODUCT_NAME}}"></div>
+     <div class="info">
+       <div style="font-size:13px;color:#6b7280">Good news</div>
+       <div class="title">{{PRODUCT_NAME}}</div>
+       <div class="price">{{PRODUCT_PRICE}}</div>
+       <div style="margin-top:8px;color:#556">Available now — order soon while stock lasts.</div>
+     </div>
+   </div>
+   <div class="cta"><a href="{{PRODUCT_URL}}" class="btn">Buy Now</a></div>
+   <div class="foot">&copy; 2025 CODEBYHWEB • <a href="{{UNSUBSCRIBE_URL}}">Unsubscribe</a></div>
+ </div>
+</body>
+</html>

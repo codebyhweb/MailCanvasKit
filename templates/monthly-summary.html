@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Summary</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #0052cc 0%, #003d99 100%);
+            color: #ffffff;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .content {
+            padding: 40px 30px;
+        }
+        .greeting {
+            font-size: 16px;
+            margin-bottom: 25px;
+            color: #333;
+        }
+        .month-badge {
+            display: inline-block;
+            background-color: #0052cc;
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #0052cc 0%, #003d99 100%);
+            color: #ffffff;
+            padding: 20px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .highlights-section {
+            background-color: #f5f7fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-left: 4px solid #0052cc;
+        }
+        .highlights-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #0052cc;
+            margin-bottom: 15px;
+        }
+        .highlight-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .highlight-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .highlight-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+        .highlight-desc {
+            font-size: 13px;
+            color: #666;
+        }
+        .breakdown-section {
+            background-color: #f5f7fa;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 25px 0;
+        }
+        .breakdown-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #0052cc;
+            margin-bottom: 12px;
+        }
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 13px;
+        }
+        .breakdown-item:last-child {
+            border-bottom: none;
+        }
+        .breakdown-name {
+            color: #666;
+        }
+        .breakdown-value {
+            font-weight: 600;
+            color: #333;
+        }
+        .trending-section {
+            background-color: #f5f7fa;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 25px 0;
+        }
+        .trending-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #0052cc;
+            margin-bottom: 12px;
+        }
+        .trend-item {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+            font-size: 13px;
+        }
+        .trend-item:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #0052cc;
+        }
+        .cta-section {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .button {
+            display: inline-block;
+            background-color: #0052cc;
+            color: #ffffff;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .button:hover {
+            background-color: #003d99;
+        }
+        .footer {
+            background-color: #f5f7fa;
+            padding: 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+            border-top: 1px solid #e0e0e0;
+        }
+        .footer a {
+            color: #0052cc;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📈 Your Monthly Summary</h1>
+            <p>{{MONTH_YEAR}} Overview</p>
+        </div>
+
+        <div class="content">
+            <div class="greeting">
+                Hi {{USER_NAME}},
+            </div>
+
+            <p>Here's a summary of your activity and achievements for {{MONTH_YEAR}}.</p>
+
+            <div class="month-badge">{{MONTH_YEAR}}</div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">{{TOTAL_TRANSACTIONS}}</div>
+                    <div class="stat-label">Transactions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">{{TOTAL_AMOUNT}}</div>
+                    <div class="stat-label">Total Amount</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">{{ENGAGEMENT_RATE}}</div>
+                    <div class="stat-label">Engagement</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">{{RANK_OR_LEVEL}}</div>
+                    <div class="stat-label">Status Level</div>
+                </div>
+            </div>
+
+            <div class="highlights-section">
+                <div class="highlights-title">Monthly Highlights</div>
+                <div class="highlight-item">
+                    <div class="highlight-name">{{HIGHLIGHT_1_TITLE}}</div>
+                    <div class="highlight-desc">{{HIGHLIGHT_1_DESC}}</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-name">{{HIGHLIGHT_2_TITLE}}</div>
+                    <div class="highlight-desc">{{HIGHLIGHT_2_DESC}}</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-name">{{HIGHLIGHT_3_TITLE}}</div>
+                    <div class="highlight-desc">{{HIGHLIGHT_3_DESC}}</div>
+                </div>
+            </div>
+
+            <div class="breakdown-section">
+                <div class="breakdown-title">Category Breakdown</div>
+                <div class="breakdown-item">
+                    <span class="breakdown-name">{{CATEGORY_1}}</span>
+                    <span class="breakdown-value">{{CATEGORY_1_VALUE}}</span>
+                </div>
+                <div class="breakdown-item">
+                    <span class="breakdown-name">{{CATEGORY_2}}</span>
+                    <span class="breakdown-value">{{CATEGORY_2_VALUE}}</span>
+                </div>
+                <div class="breakdown-item">
+                    <span class="breakdown-name">{{CATEGORY_3}}</span>
+                    <span class="breakdown-value">{{CATEGORY_3_VALUE}}</span>
+                </div>
+                <div class="breakdown-item">
+                    <span class="breakdown-name">{{CATEGORY_4}}</span>
+                    <span class="breakdown-value">{{CATEGORY_4_VALUE}}</span>
+                </div>
+            </div>
+
+            <div class="trending-section">
+                <div class="trending-title">What's Trending</div>
+                <div class="trend-item">{{TREND_1}}</div>
+                <div class="trend-item">{{TREND_2}}</div>
+                <div class="trend-item">{{TREND_3}}</div>
+            </div>
+
+            <div class="cta-section">
+                <a href="{{DETAILED_SUMMARY_URL}}" class="button">View Detailed Report</a>
+            </div>
+
+            <p>{{CLOSING_MESSAGE}}</p>
+        </div>
+
+        <div class="footer">
+            <div style="margin-bottom: 10px;">
+                <p>&copy; 2025 CODEBYHWEB. All rights reserved.</p>
+            </div>
+            <div>
+                <p>
+                    <a href="https://github.com/codebyhweb">GitHub</a> | 
+                    <a href="{{UNSUBSCRIBE_URL}}">Unsubscribe</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

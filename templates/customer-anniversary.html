@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Anniversary</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f4f7fb;margin:0}
+.container{max-width:700px;margin:28px auto;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 8px 24px rgba(2,6,23,.06)}
+.header{background:linear-gradient(90deg,#0052cc,#0077ff);color:#fff;padding:28px;text-align:center}
+.content{padding:22px;color:#0f172a}
+.cta{display:block;margin:20px auto;text-align:center}
+.button{background:#0052cc;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:700}
+.footer{background:#f8fbff;padding:14px;text-align:center;color:#6b7280}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header"><h1>Happy Anniversary, {{NAME}}!</h1></div>
+  <div class="content">
+    <p>Thank you for being with CODEBYHWEB for {{YEARS}} years. To show our appreciation, enjoy a special reward:</p>
+    <p style="text-align:center;font-size:18px;font-weight:700;color:#0052cc">{{ANNIVERSARY_REWARD}}</p>
+    <div class="cta"><a class="button" href="{{REDEEM_URL}}">Redeem Your Reward</a></div>
+    <p style="color:#475569">If you have any questions, reply or contact <a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a>.</p>
+  </div>
+  <div class="footer">&copy; 2025 CODEBYHWEB • <a href="{{UNSUBSCRIBE_URL}}">Unsubscribe</a></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loyalty Tier Upgrade</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f7fbff;margin:0}
+.wrap{max-width:720px;margin:28px auto;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(2,6,23,.06)}
+.header{background:linear-gradient(90deg,#0047b3,#0066ff);color:#fff;padding:26px;text-align:center}
+.main{padding:20px;color:#0b1220}
+.badge{display:inline-block;background:#e6f0ff;color:#0047b3;padding:8px 12px;border-radius:999px;font-weight:700}
+.cta{margin-top:18px}
+.button{background:#0052cc;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none}
+.footer{background:#fbfdff;padding:12px;text-align:center;color:#94a3b8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header"><h1>Congrats — You're Upgraded!</h1></div>
+  <div class="main">
+    <p>Hello {{NAME}},</p>
+    <p>Your account has been upgraded to <span class="badge">{{NEW_TIER}}</span>. Enjoy enhanced benefits including {{BENEFITS_LIST}}.</p>
+    <div class="cta"><a class="button" href="{{ACCOUNT_URL}}">View Your Benefits</a></div>
+  </div>
+  <div class="footer">&copy; 2025 CODEBYHWEB • <a href="{{UNSUBSCRIBE_URL}}">Unsubscribe</a></div>
+</div>
+</body>
+</html>

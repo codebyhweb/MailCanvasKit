@@ -1,0 +1,71 @@
+{
+  "name": "EmailTemplateKit",
+  "version": "4.0.0",
+  "description": "Professional, responsive HTML email templates for transactional and marketing emails",
+  "author": "CODEBYHWEB",
+  "license": "MIT",
+  "keywords": [
+    "email",
+    "template",
+    "html",
+    "responsive",
+    "marketing",
+    "transactional"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codebyhweb/EmailTemplateKit"
+  },
+  "templates": {
+    "base": "templates/base.html",
+    "welcome": "templates/welcome.html",
+    "passwordReset": "templates/password-reset.html",
+    "orderConfirmation": "templates/order-confirmation.html",
+    "invoice": "templates/invoice.html",
+    "newsletter": "templates/newsletter.html",
+    "cartAbandonment": "templates/cart-abandonment.html",
+    "promotional": "templates/promotional.html",
+    "feedbackRequest": "templates/feedback-request.html",
+    "eventInvitation": "templates/event-invitation.html",
+    "teamInvitation": "templates/team-invitation.html",
+    "paymentReceived": "templates/payment-received.html",
+    "accountUpdate": "templates/account-update.html",
+    "productLaunch": "templates/product-launch.html",
+    "subscriptionRenewal": "templates/subscription-renewal.html",
+    "discountCode": "templates/discount-code.html",
+    "reviewRequest": "templates/review-request.html",
+    "orderShipped": "templates/order-shipped.html",
+    "communityWelcome": "templates/community-welcome.html",
+    "systemNotification": "templates/system-notification.html",
+    "featureAnnouncement": "templates/feature-announcement.html",
+    "refundProcessed": "templates/refund-processed.html",
+    "appointmentReminder": "templates/appointment-reminder.html",
+    "usageReport": "templates/usage-report.html",
+    "webinarInvitation": "templates/webinar-invitation.html",
+    "twoFactorAuth": "templates/two-factor-auth.html",
+    "contestWinner": "templates/contest-winner.html",
+    "accountClosed": "templates/account-closed.html",
+    "billingIssueAlert": "templates/billing-issue-alert.html",
+    "shipmentDelivered": "templates/shipment-delivered.html",
+    "monthlySummary": "templates/monthly-summary.html",
+    "courseCompletion": "templates/course-completion.html",
+    "limitedTimeOffer": "templates/limited-time-offer.html"
+  },
+  "assets": {
+    "utilities": "utilities/template-utils.js",
+    "css": {
+      "utilities": "assets/css/utilities.css",
+      "theme": "assets/css/theme.css"
+    }
+  },
+  "features": [
+    "Responsive design",
+    "Mobile-first approach",
+    "Cross-client compatible",
+    "Inline CSS",
+    "Template variables",
+    "JavaScript utilities",
+    "Accessibility compliant",
+    "Dark mode support"
+  ]
+}

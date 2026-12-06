@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Annual Report Summary</title>
+<style>
+ body{font-family:Inter,Segoe UI,Arial,sans-serif;background:#f4f6fb;margin:0}
+ .panel{max-width:760px;margin:28px auto;background:#fff;border-radius:10px;overflow:hidden}
+ .header{background:linear-gradient(90deg,#002e6f,#0052cc);color:#fff;padding:36px;text-align:center}
+ .header h1{margin:0}
+ .content{padding:28px;color:#1f2d3d}
+ .metrics{display:flex;gap:14px;margin:22px 0}
+ .metric{flex:1;background:#f8fbff;padding:16px;border-radius:8px;text-align:center}
+ .metric strong{display:block;font-size:22px;color:#002e6f}
+ .section{margin-top:18px}
+ .section h3{margin:0;color:#002e6f}
+ .download{display:flex;justify-content:center;margin-top:22px}
+ .btn{background:#0052cc;color:#fff;padding:12px 26px;border-radius:8px;text-decoration:none;font-weight:700}
+ .foot{padding:18px;text-align:center;color:#94a3b8}
+ @media(max-width:640px){.metrics{flex-direction:column}}
+</style>
+</head>
+<body>
+ <div class="panel">
+   <div class="header"><h1>{{YEAR}} Annual Summary</h1><div style="margin-top:8px;opacity:.95">A concise look at the year</div></div>
+   <div class="content">
+     <p>Dear {{RECIPIENT_NAME}}, here are the highlights from {{YEAR}}.</p>
+     <div class="metrics">
+       <div class="metric"><strong>{{REVENUE}}</strong><div style="font-size:13px;color:#6b7280">Revenue</div></div>
+       <div class="metric"><strong>{{USERS}}</strong><div style="font-size:13px;color:#6b7280">Active Users</div></div>
+       <div class="metric"><strong>{{PROJECTS}}</strong><div style="font-size:13px;color:#6b7280">Projects Delivered</div></div>
+     </div>
+     <div class="section"><h3>Top Achievements</h3><p style="color:#556;margin-top:10px">{{ACHIEVEMENT_SUMMARY}}</p></div>
+     <div class="download"><a href="{{REPORT_PDF_URL}}" class="btn">Download Full Report</a></div>
+   </div>
+   <div class="foot">&copy; 2025 CODEBYHWEB • <a href="{{UNSUBSCRIBE_URL}}">Unsubscribe</a></div>
+ </div>
+</body>
+</html>

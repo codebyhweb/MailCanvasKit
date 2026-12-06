@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Completion Certificate</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #0052cc 0%, #003d99 100%);
+            color: #ffffff;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .content {
+            padding: 40px 30px;
+        }
+        .greeting {
+            font-size: 16px;
+            margin-bottom: 25px;
+            color: #333;
+        }
+        .certificate-box {
+            background: linear-gradient(135deg, #0052cc 0%, #003d99 100%);
+            color: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            margin: 25px 0;
+            text-align: center;
+            border: 3px solid #ffc107;
+        }
+        .certificate-badge {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+        .certificate-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .certificate-subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        .certificate-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 10px;
+        }
+        .certificate-text {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        .course-details {
+            background-color: #f5f7fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-left: 4px solid #0052cc;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 13px;
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        .detail-label {
+            font-weight: 600;
+            color: #0052cc;
+        }
+        .detail-value {
+            color: #333;
+        }
+        .achievements-section {
+            background-color: #f5f7fa;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 25px 0;
+        }
+        .achievements-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #0052cc;
+            margin-bottom: 12px;
+        }
+        .achievement-item {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+            font-size: 13px;
+        }
+        .achievement-item:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #0052cc;
+            font-weight: bold;
+        }
+        .skills-section {
+            background-color: #f5f7fa;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 25px 0;
+        }
+        .skills-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #0052cc;
+            margin-bottom: 12px;
+        }
+        .skill-badge {
+            display: inline-block;
+            background-color: #0052cc;
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin: 4px 4px 4px 0;
+        }
+        .cta-section {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .button {
+            display: inline-block;
+            background-color: #0052cc;
+            color: #ffffff;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            margin: 8px;
+        }
+        .button:hover {
+            background-color: #003d99;
+        }
+        .next-steps {
+            background-color: #f5f7fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+            font-size: 13px;
+            border-left: 3px solid #0052cc;
+        }
+        .footer {
+            background-color: #f5f7fa;
+            padding: 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+            border-top: 1px solid #e0e0e0;
+        }
+        .footer a {
+            color: #0052cc;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Congratulations!</h1>
+            <p>You've Completed Your Course</p>
+        </div>
+
+        <div class="content">
+            <div class="greeting">
+                Hi {{USER_NAME}},
+            </div>
+
+            <p>We're proud to announce that you have successfully completed {{COURSE_NAME}}!</p>
+
+            <div class="certificate-box">
+                <div class="certificate-badge">🏆</div>
+                <div class="certificate-title">Certificate of Completion</div>
+                <div class="certificate-subtitle">This is to certify that</div>
+                <div class="certificate-name">{{USER_NAME}}</div>
+                <div class="certificate-text">
+                    has successfully completed the course {{COURSE_NAME}} and earned {{CREDITS_EARNED}} credits.
+                </div>
+            </div>
+
+            <div class="course-details">
+                <div class="detail-row">
+                    <span class="detail-label">Course:</span>
+                    <span class="detail-value">{{COURSE_NAME}}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Completion Date:</span>
+                    <span class="detail-value">{{COMPLETION_DATE}}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Duration:</span>
+                    <span class="detail-value">{{COURSE_DURATION}}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Final Score:</span>
+                    <span class="detail-value">{{FINAL_SCORE}}%</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Certificate ID:</span>
+                    <span class="detail-value">{{CERTIFICATE_ID}}</span>
+                </div>
+            </div>
+
+            <div class="achievements-section">
+                <div class="achievements-title">Course Achievements</div>
+                <div class="achievement-item">{{ACHIEVEMENT_1}}</div>
+                <div class="achievement-item">{{ACHIEVEMENT_2}}</div>
+                <div class="achievement-item">{{ACHIEVEMENT_3}}</div>
+                <div class="achievement-item">{{ACHIEVEMENT_4}}</div>
+            </div>
+
+            <div class="skills-section">
+                <div class="skills-title">Skills Acquired</div>
+                <div style="line-height: 2;">
+                    {{#SKILLS}}
+                    <span class="skill-badge">{{SKILL_NAME}}</span>
+                    {{/SKILLS}}
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <a href="{{DOWNLOAD_CERTIFICATE_URL}}" class="button">Download Certificate</a>
+                <a href="{{SHARE_CERTIFICATE_URL}}" class="button" style="background-color: #f5f7fa; color: #0052cc; border: 2px solid #0052cc;">Share Certificate</a>
+            </div>
+
+            <div class="next-steps">
+                <strong>What's Next?</strong><br>
+                {{NEXT_STEPS_MESSAGE}}
+            </div>
+
+            <p>We hope you found the course valuable. Consider exploring {{RECOMMENDED_COURSES}} to continue your learning journey.</p>
+        </div>
+
+        <div class="footer">
+            <div style="margin-bottom: 10px;">
+                <p>&copy; 2025 CODEBYHWEB. All rights reserved.</p>
+            </div>
+            <div>
+                <p>
+                    <a href="https://github.com/codebyhweb">GitHub</a> | 
+                    <a href="{{UNSUBSCRIBE_URL}}">Unsubscribe</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

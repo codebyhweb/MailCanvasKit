@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invoice Reminder</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f8fbff;margin:0}
+.card{max-width:620px;margin:28px auto;background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6eefc}
+.head{background:#0052cc;color:#fff;padding:18px;text-align:center}
+.body{padding:16px;color:#0b1220}
+.row{display:flex;justify-content:space-between;gap:12px}
+.btn{background:#0052cc;color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none}
+.footer{padding:12px;background:#fbfdff;color:#6b7280;text-align:center}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="head"><strong>Invoice Due — {{INVOICE_ID}}</strong></div>
+  <div class="body">
+    <div class="row"><div>Amount Due:</div><div style="font-weight:700;color:#0052cc">{{AMOUNT}}</div></div>
+    <p>Due date: <strong>{{DUE_DATE}}</strong></p>
+    <p><a class="btn" href="{{PAY_URL}}">Pay Now</a></p>
+  </div>
+  <div class="footer">Need help? <a href="mailto:{{SUPPORT_EMAIL}}">Contact support</a></div>
+</div>
+</body>
+</html>

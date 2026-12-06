@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Event Invitation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0052cc 0%, #003d99 100%);
+            color: #ffffff;
+            padding: 60px 30px;
+            text-align: center;
+        }
+
+        .event-emoji {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .content h2 {
+            color: #0052cc;
+            font-size: 22px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .content p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .event-details {
+            background: linear-gradient(135deg, #0052cc 0%, #003d99 100%);
+            color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        .detail-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-icon {
+            font-size: 20px;
+            margin-right: 15px;
+            min-width: 25px;
+        }
+
+        .detail-content strong {
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .detail-content {
+            flex: 1;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        .cta-button {
+            flex: 1;
+            display: block;
+            background-color: #0052cc;
+            color: #ffffff;
+            padding: 14px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            text-align: center;
+            transition: background-color 0.3s ease;
+            font-size: 14px;
+        }
+
+        .cta-button:hover {
+            background-color: #003d99;
+        }
+
+        .cta-button.secondary {
+            background-color: #f5f7fa;
+            color: #0052cc;
+            border: 2px solid #0052cc;
+        }
+
+        .cta-button.secondary:hover {
+            background-color: #f0f4ff;
+        }
+
+        .agenda-item {
+            background-color: #f5f7fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 12px;
+            border-left: 4px solid #0052cc;
+        }
+
+        .agenda-item h4 {
+            color: #333;
+            margin: 0 0 5px 0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .agenda-item p {
+            margin: 0;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .speakers {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .speaker-card {
+            background-color: #f8f9fa;
+            padding: 15px;
+            text-align: center;
+            border-radius: 5px;
+        }
+
+        .speaker-card h4 {
+            color: #333;
+            font-size: 13px;
+            margin-bottom: 3px;
+            font-weight: 600;
+        }
+
+        .speaker-card p {
+            color: #999;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .info-box {
+            background-color: #e7f3ff;
+            border-left: 4px solid #3182ce;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 3px;
+        }
+
+        .info-box p {
+            margin: 0;
+            color: #004085;
+            font-size: 13px;
+        }
+
+        .info-box strong {
+            color: #004085;
+        }
+
+        .divider {
+            border: 0;
+            border-top: 1px solid #e2e8f0;
+            margin: 30px 0;
+        }
+
+        .footer {
+            background-color: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .footer p {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 8px;
+        }
+
+        .footer a {
+            color: #0052cc;
+            text-decoration: none;
+        }
+
+        @media only screen and (max-width: 600px) {
+            .email-container {
+                width: 100%;
+                margin: 0;
+            }
+
+            .content {
+                padding: 20px 15px;
+            }
+
+            .header {
+                padding: 40px 15px;
+            }
+
+            .event-details {
+                padding: 20px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .cta-button {
+                margin-bottom: 8px;
+            }
+
+            .speakers {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-row {
+                font-size: 13px;
+            }
+
+            .detail-icon {
+                font-size: 18px;
+                margin-right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="event-emoji">🎉</div>
+            <h1>You're Invited!</h1>
+            <p>Join us for {{EVENT_NAME}}</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <h2>Hello {{USER_NAME}},</h2>
+            <p>We're thrilled to invite you to {{EVENT_NAME}}. This is an exclusive event you won't want to miss!</p>
+
+            <!-- Event Details -->
+            <div class="event-details">
+                <div class="detail-row">
+                    <div class="detail-icon">📅</div>
+                    <div class="detail-content">
+                        <strong>Date</strong>
+                        {{EVENT_DATE}}
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-icon">🕐</div>
+                    <div class="detail-content">
+                        <strong>Time</strong>
+                        {{EVENT_TIME}} ({{EVENT_TIMEZONE}})
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-icon">📍</div>
+                    <div class="detail-content">
+                        <strong>Location</strong>
+                        {{EVENT_LOCATION}}<br>{{EVENT_ADDRESS}}
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-icon">🎫</div>
+                    <div class="detail-content">
+                        <strong>Admission</strong>
+                        {{ADMISSION_TYPE}}
+                    </div>
+                </div>
+            </div>
+
+            <!-- RSVP Buttons -->
+            <div class="cta-buttons">
+                <a href="{{RSVP_YES_URL}}" class="cta-button">✓ I'll Attend</a>
+                <a href="{{RSVP_NO_URL}}" class="cta-button secondary">✕ Can't Make It</a>
+            </div>
+
+            <hr class="divider">
+
+            <!-- Event Description -->
+            <h2>About This Event</h2>
+            <p>{{EVENT_DESCRIPTION}}</p>
+
+            <!-- Agenda -->
+            <h2>Event Agenda</h2>
+            <div class="agenda-item">
+                <h4>{{AGENDA_1_TIME}}: {{AGENDA_1_TITLE}}</h4>
+                <p>{{AGENDA_1_DESC}}</p>
+            </div>
+            <div class="agenda-item">
+                <h4>{{AGENDA_2_TIME}}: {{AGENDA_2_TITLE}}</h4>
+                <p>{{AGENDA_2_DESC}}</p>
+            </div>
+            <div class="agenda-item">
+                <h4>{{AGENDA_3_TIME}}: {{AGENDA_3_TITLE}}</h4>
+                <p>{{AGENDA_3_DESC}}</p>
+            </div>
+
+            <!-- Speakers (if applicable) -->
+            <h2>Featured Speakers</h2>
+            <div class="speakers">
+                <div class="speaker-card">
+                    <h4>{{SPEAKER_1_NAME}}</h4>
+                    <p>{{SPEAKER_1_TITLE}}</p>
+                </div>
+                <div class="speaker-card">
+                    <h4>{{SPEAKER_2_NAME}}</h4>
+                    <p>{{SPEAKER_2_TITLE}}</p>
+                </div>
+            </div>
+
+            <!-- Important Info -->
+            <div class="info-box">
+                <p><strong>ℹ️ Important:</strong> {{IMPORTANT_INFO}}</p>
+            </div>
+
+            <!-- Final CTA -->
+            <a href="{{RSVP_YES_URL}}" class="cta-button" style="display: block; text-align: center;">Confirm Your Attendance</a>
+
+            <p style="text-align: center; font-size: 12px; color: #999; margin-top: 20px;">
+                Questions? <a href="mailto:{{EVENT_EMAIL}}" style="color: #667eea;">Contact us</a>
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>&copy; 2025 Your Company. All rights reserved.</p>
+            <p style="margin-top: 15px;">
+                <a href="{{UNSUBSCRIBE_URL}}">Unsubscribe</a> | 
+                <a href="{{PREFERENCE_CENTER_URL}}">Manage Preferences</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

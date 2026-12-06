@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Notification</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #0052cc 0%, #003d99 100%);
+            color: #ffffff;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        .content {
+            padding: 40px 30px;
+        }
+        .notification-type {
+            display: inline-block;
+            background-color: #0052cc;
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+        .greeting {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .alert-box {
+            background-color: #f5f7fa;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #0052cc;
+            margin: 25px 0;
+        }
+        .alert-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #0052cc;
+            margin-bottom: 12px;
+        }
+        .alert-content {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.7;
+        }
+        .details-table {
+            width: 100%;
+            margin: 20px 0;
+            border-collapse: collapse;
+        }
+        .details-table td {
+            padding: 10px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 13px;
+        }
+        .details-table td:first-child {
+            font-weight: bold;
+            color: #0052cc;
+            width: 35%;
+        }
+        .action-required {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            font-size: 13px;
+        }
+        .action-required-title {
+            font-weight: bold;
+            color: #856404;
+            margin-bottom: 8px;
+        }
+        .cta-section {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .button {
+            display: inline-block;
+            background-color: #0052cc;
+            color: #ffffff;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            margin: 8px;
+        }
+        .button:hover {
+            background-color: #003d99;
+        }
+        .timestamp {
+            font-size: 12px;
+            color: #999;
+            margin-top: 20px;
+        }
+        .footer {
+            background-color: #f5f7fa;
+            padding: 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+            border-top: 1px solid #e0e0e0;
+        }
+        .footer a {
+            color: #0052cc;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>{{NOTIFICATION_TITLE}}</h1>
+        </div>
+
+        <div class="content">
+            <div class="notification-type">{{NOTIFICATION_TYPE}}</div>
+
+            <div class="greeting">
+                Hi {{USER_NAME}},
+            </div>
+
+            <p>{{NOTIFICATION_MESSAGE}}</p>
+
+            <div class="alert-box">
+                <div class="alert-title">{{ALERT_TITLE}}</div>
+                <div class="alert-content">
+                    {{ALERT_DESCRIPTION}}
+                </div>
+            </div>
+
+            {{#SHOW_DETAILS}}
+            <table class="details-table">
+                {{#DETAILS_ITEMS}}
+                <tr>
+                    <td>{{DETAIL_LABEL}}:</td>
+                    <td>{{DETAIL_VALUE}}</td>
+                </tr>
+                {{/DETAILS_ITEMS}}
+            </table>
+            {{/SHOW_DETAILS}}
+
+            {{#ACTION_REQUIRED}}
+            <div class="action-required">
+                <div class="action-required-title">⚠️ Action Required</div>
+                {{ACTION_REQUIRED_MESSAGE}}
+            </div>
+            {{/ACTION_REQUIRED}}
+
+            {{#SHOW_CTA}}
+            <div class="cta-section">
+                <a href="{{PRIMARY_CTA_URL}}" class="button">{{PRIMARY_CTA_TEXT}}</a>
+                {{#SECONDARY_CTA}}
+                <a href="{{SECONDARY_CTA_URL}}" class="button" style="background-color: #f5f7fa; color: #0052cc; border: 2px solid #0052cc;">{{SECONDARY_CTA_TEXT}}</a>
+                {{/SECONDARY_CTA}}
+            </div>
+            {{/SHOW_CTA}}
+
+            <p>{{ADDITIONAL_INFO}}</p>
+
+            <div class="timestamp">
+                This notification was sent at {{TIMESTAMP}} {{TIMEZONE}}
+            </div>
+        </div>
+
+        <div class="footer">
+            <div style="margin-bottom: 10px;">
+                <p>&copy; 2025 CODEBYHWEB. All rights reserved.</p>
+            </div>
+            <div>
+                <p>
+                    <a href="https://github.com/codebyhweb">GitHub</a> | 
+                    <a href="{{NOTIFICATION_PREFERENCES_URL}}">Notification Preferences</a> | 
+                    <a href="{{UNSUBSCRIBE_URL}}">Unsubscribe</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

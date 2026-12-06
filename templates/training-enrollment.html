@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Course Enrollment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #0052cc 0%, #003d99 100%);
+            color: #ffffff;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .content {
+            padding: 40px 30px;
+        }
+        .greeting {
+            font-size: 16px;
+            margin-bottom: 25px;
+            color: #333;
+        }
+        .course-highlight {
+            background: linear-gradient(135deg, #0052cc 0%, #003d99 100%);
+            color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        .course-label {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+        .course-title {
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .enrollment-details {
+            background-color: #f5f7fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-left: 4px solid #0052cc;
+        }
+        .detail-row {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            font-size: 13px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        .detail-icon {
+            width: 24px;
+            text-align: center;
+            margin-right: 15px;
+            color: #0052cc;
+        }
+        .detail-content {
+            flex: 1;
+        }
+        .detail-label {
+            font-weight: 600;
+            color: #0052cc;
+            display: block;
+            margin-bottom: 2px;
+        }
+        .detail-value {
+            color: #333;
+        }
+        .course-info {
+            background-color: #f5f7fa;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 25px 0;
+        }
+        .course-section-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #0052cc;
+            margin-bottom: 12px;
+        }
+        .course-detail-item {
+            margin-bottom: 12px;
+            padding: 10px;
+            background-color: #ffffff;
+            border-left: 3px solid #0052cc;
+            padding-left: 12px;
+            font-size: 13px;
+            border-radius: 3px;
+        }
+        .course-detail-item strong {
+            display: block;
+            color: #0052cc;
+            margin-bottom: 3px;
+        }
+        .learning-outcomes {
+            background-color: #f5f7fa;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 25px 0;
+        }
+        .outcomes-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #0052cc;
+            margin-bottom: 12px;
+        }
+        .outcome-item {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+            font-size: 13px;
+        }
+        .outcome-item:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #0052cc;
+            font-weight: bold;
+        }
+        .instructor-section {
+            background-color: #f5f7fa;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 25px 0;
+        }
+        .instructor-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #0052cc;
+            margin-bottom: 12px;
+        }
+        .instructor-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 13px;
+        }
+        .instructor-item:last-child {
+            border-bottom: none;
+        }
+        .instructor-name {
+            font-weight: 600;
+            color: #333;
+        }
+        .instructor-bio {
+            color: #0052cc;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+        .requirements {
+            background-color: #e7f3ff;
+            border: 1px solid #b3d9ff;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 25px 0;
+            font-size: 13px;
+        }
+        .requirements-title {
+            font-weight: bold;
+            color: #003d99;
+            margin-bottom: 8px;
+        }
+        .requirement-item {
+            margin-bottom: 5px;
+            padding-left: 15px;
+            position: relative;
+        }
+        .requirement-item:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #0052cc;
+        }
+        .cta-section {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .button {
+            display: inline-block;
+            background-color: #0052cc;
+            color: #ffffff;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            margin: 8px;
+        }
+        .button:hover {
+            background-color: #003d99;
+        }
+        .footer {
+            background-color: #f5f7fa;
+            padding: 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+            border-top: 1px solid #e0e0e0;
+        }
+        .footer a {
+            color: #0052cc;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Training Enrollment</h1>
+            <p>Welcome to your new course</p>
+        </div>
+
+        <div class="content">
+            <div class="greeting">
+                Hi {{STUDENT_NAME}},
+            </div>
+
+            <p>Congratulations! Your enrollment in {{COURSE_NAME}} has been confirmed. Get ready to start your learning journey.</p>
+
+            <div class="course-highlight">
+                <div class="course-label">Course</div>
+                <div class="course-title">{{COURSE_NAME}}</div>
+            </div>
+
+            <div class="enrollment-details">
+                <div class="detail-row">
+                    <div class="detail-icon">🎓</div>
+                    <div class="detail-content">
+                        <span class="detail-label">Enrollment ID</span>
+                        <span class="detail-value">{{ENROLLMENT_ID}}</span>
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-icon">📅</div>
+                    <div class="detail-content">
+                        <span class="detail-label">Start Date</span>
+                        <span class="detail-value">{{COURSE_START_DATE}}</span>
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-icon">⏱️</div>
+                    <div class="detail-content">
+                        <span class="detail-label">Duration</span>
+                        <span class="detail-value">{{COURSE_DURATION}}</span>
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-icon">📊</div>
+                    <div class="detail-content">
+                        <span class="detail-label">Level</span>
+                        <span class="detail-value">{{COURSE_LEVEL}}</span>
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-icon">💰</div>
+                    <div class="detail-content">
+                        <span class="detail-label">Price</span>
+                        <span class="detail-value">{{COURSE_PRICE}}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-info">
+                <div class="course-section-title">Course Overview</div>
+                <div class="course-detail-item">
+                    <strong>Description</strong>
+                    {{COURSE_DESCRIPTION}}
+                </div>
+                <div class="course-detail-item">
+                    <strong>Format</strong>
+                    {{COURSE_FORMAT}}
+                </div>
+                <div class="course-detail-item">
+                    <strong>Assessment</strong>
+                    {{COURSE_ASSESSMENT}}
+                </div>
+            </div>
+
+            <div class="learning-outcomes">
+                <div class="outcomes-title">What You'll Learn</div>
+                <div class="outcome-item">{{OUTCOME_1}}</div>
+                <div class="outcome-item">{{OUTCOME_2}}</div>
+                <div class="outcome-item">{{OUTCOME_3}}</div>
+                <div class="outcome-item">{{OUTCOME_4}}</div>
+            </div>
+
+            <div class="instructor-section">
+                <div class="instructor-title">Meet Your Instructor</div>
+                <div class="instructor-item">
+                    <div class="instructor-name">{{INSTRUCTOR_NAME}}</div>
+                    <div class="instructor-bio">{{INSTRUCTOR_TITLE}}</div>
+                    <div style="margin-top: 5px; font-size: 12px; color: #666;">{{INSTRUCTOR_BIO}}</div>
+                </div>
+            </div>
+
+            <div class="requirements">
+                <div class="requirements-title">Prerequisites & Requirements</div>
+                <div class="requirement-item">{{REQUIREMENT_1}}</div>
+                <div class="requirement-item">{{REQUIREMENT_2}}</div>
+                <div class="requirement-item">{{REQUIREMENT_3}}</div>
+            </div>
+
+            <div class="cta-section">
+                <a href="{{COURSE_PLATFORM_URL}}" class="button">Go to Course</a>
+                <a href="{{COURSE_SYLLABUS_URL}}" class="button">View Syllabus</a>
+            </div>
+
+            <p style="font-size: 13px; color: #666;">
+                If you have any questions, check the <a href="{{FAQ_URL}}" style="color: #0052cc;">FAQ</a> or <a href="{{SUPPORT_EMAIL}}" style="color: #0052cc;">contact support</a>
+            </p>
+        </div>
+
+        <div class="footer">
+            <div style="margin-bottom: 10px;">
+                <p>&copy; 2025 CODEBYHWEB. All rights reserved.</p>
+            </div>
+            <div>
+                <p>
+                    <a href="https://github.com/codebyhweb">GitHub</a> | 
+                    <a href="{{UNSUBSCRIBE_URL}}">Unsubscribe</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

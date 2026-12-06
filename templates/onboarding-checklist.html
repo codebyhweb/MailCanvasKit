@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Onboarding Checklist</title>
+<style>
+ body{font-family:Arial,Helvetica,sans-serif;background:#f7fafc;margin:0}
+ .card{max-width:720px;margin:28px auto;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 8px 30px rgba(2,6,23,.06)}
+ .top{background:linear-gradient(90deg,#0052cc,#0077ff);color:#fff;padding:30px;text-align:center}
+ .top h1{margin:0}
+ .content{padding:22px}
+ .checklist{margin-top:12px}
+ .item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid #eef2f7}
+ .bullet{width:30px;height:30px;border-radius:8px;background:#f1f7ff;color:#0052cc;display:flex;align-items:center;justify-content:center;font-weight:700}
+ .item div{flex:1}
+ .cta{text-align:center;padding:18px}
+ .btn{background:#0052cc;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:700}
+ .foot{background:#fbfdff;padding:12px;text-align:center;color:#94a3b8}
+</style>
+</head>
+<body>
+ <div class="card">
+   <div class="top"><h1>Welcome — Let's Get You Started</h1><div style="margin-top:6px;opacity:.95">Follow this quick checklist</div></div>
+   <div class="content">
+     <div class="checklist">
+       <div class="item"><div class="bullet">1</div><div><strong>Complete Profile</strong><div style="color:#6b7280">Add personal details and preferences</div></div></div>
+       <div class="item"><div class="bullet">2</div><div><strong>Verify Email</strong><div style="color:#6b7280">Click the verification link sent to your inbox</div></div></div>
+       <div class="item"><div class="bullet">3</div><div><strong>Set Up 2FA</strong><div style="color:#6b7280">Enable two-factor authentication for security</div></div></div>
+       <div class="item"><div class="bullet">4</div><div><strong>Explore Resources</strong><div style="color:#6b7280">View tutorials and quick start guides</div></div></div>
+     </div>
+     <div class="cta"><a href="{{GET_STARTED_URL}}" class="btn">Start Onboarding</a></div>
+   </div>
+   <div class="foot">&copy; 2025 CODEBYHWEB • <a href="{{UNSUBSCRIBE_URL}}">Unsubscribe</a></div>
+ </div>
+</body>
+</html>

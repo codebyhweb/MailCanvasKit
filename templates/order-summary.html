@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Summary</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fafafa;
+            color: #2c2c2c;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: #ffffff;
+        }
+        .header {
+            background: #2c2c2c;
+            color: #ffffff;
+            padding: 50px 40px;
+            text-align: center;
+            border-bottom: 4px solid #ff6b35;
+        }
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .header p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        .content {
+            padding: 40px;
+        }
+        .order-number {
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            border-left: 4px solid #ff6b35;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .order-id {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .order-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6b35;
+        }
+        .items-section {
+            margin: 35px 0;
+        }
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2c2c2c;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #ff6b35;
+            padding-bottom: 10px;
+        }
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+        }
+        .item-row:last-child {
+            border-bottom: none;
+        }
+        .item-info {
+            flex: 1;
+        }
+        .item-name {
+            font-weight: 600;
+            color: #2c2c2c;
+        }
+        .item-qty {
+            font-size: 12px;
+            color: #999;
+            margin-top: 4px;
+        }
+        .item-price {
+            text-align: right;
+            font-weight: 600;
+            color: #2c2c2c;
+        }
+        .summary-section {
+            background-color: #f5f5f5;
+            padding: 25px;
+            border-radius: 4px;
+            margin: 30px 0;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            font-size: 14px;
+        }
+        .summary-label {
+            color: #666;
+        }
+        .summary-value {
+            font-weight: 600;
+            color: #2c2c2c;
+        }
+        .summary-row.total {
+            border-top: 2px solid #ff6b35;
+            padding-top: 15px;
+            font-size: 16px;
+        }
+        .summary-row.total .summary-label {
+            color: #2c2c2c;
+        }
+        .summary-row.total .summary-value {
+            color: #ff6b35;
+            font-size: 18px;
+        }
+        .shipping-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 35px 0;
+            font-size: 13px;
+        }
+        .info-block {
+            border-left: 3px solid #ff6b35;
+            padding-left: 15px;
+        }
+        .info-label {
+            font-weight: 700;
+            color: #2c2c2c;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+        .info-content {
+            color: #666;
+            line-height: 1.6;
+        }
+        .cta-section {
+            text-align: center;
+            margin: 40px 0 30px;
+        }
+        .button {
+            display: inline-block;
+            background-color: #ff6b35;
+            color: #ffffff;
+            padding: 14px 40px;
+            text-decoration: none;
+            border-radius: 2px;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0 8px;
+            transition: all 0.3s ease;
+        }
+        .button:hover {
+            background-color: #e55a24;
+        }
+        .button-secondary {
+            background-color: transparent;
+            border: 2px solid #ff6b35;
+            color: #ff6b35;
+        }
+        .button-secondary:hover {
+            background-color: #ff6b35;
+            color: #ffffff;
+        }
+        .footer {
+            background-color: #f5f5f5;
+            padding: 40px;
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+            border-top: 1px solid #e0e0e0;
+        }
+        .social-links {
+            margin: 15px 0;
+        }
+        .social-links a {
+            color: #ff6b35;
+            text-decoration: none;
+            margin: 0 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Order Summary</h1>
+            <p>Thank you for your purchase</p>
+        </div>
+
+        <div class="content">
+            <div class="order-number">
+                <div>
+                    <div class="order-id">Order Number</div>
+                    <div style="font-size: 18px; font-weight: bold; color: #2c2c2c; margin-top: 5px;">{{ORDER_ID}}</div>
+                </div>
+                <div>
+                    <div class="order-id">Order Total</div>
+                    <div class="order-value">{{ORDER_TOTAL}}</div>
+                </div>
+            </div>
+
+            <div class="items-section">
+                <div class="section-title">Order Items</div>
+                <div class="item-row">
+                    <div class="item-info">
+                        <div class="item-name">{{PRODUCT_1_NAME}}</div>
+                        <div class="item-qty">Qty: {{PRODUCT_1_QTY}}</div>
+                    </div>
+                    <div class="item-price">{{PRODUCT_1_PRICE}}</div>
+                </div>
+                <div class="item-row">
+                    <div class="item-info">
+                        <div class="item-name">{{PRODUCT_2_NAME}}</div>
+                        <div class="item-qty">Qty: {{PRODUCT_2_QTY}}</div>
+                    </div>
+                    <div class="item-price">{{PRODUCT_2_PRICE}}</div>
+                </div>
+                {{#PRODUCT_3_NAME}}
+                <div class="item-row">
+                    <div class="item-info">
+                        <div class="item-name">{{PRODUCT_3_NAME}}</div>
+                        <div class="item-qty">Qty: {{PRODUCT_3_QTY}}</div>
+                    </div>
+                    <div class="item-price">{{PRODUCT_3_PRICE}}</div>
+                </div>
+                {{/PRODUCT_3_NAME}}
+            </div>
+
+            <div class="summary-section">
+                <div class="summary-row">
+                    <span class="summary-label">Subtotal</span>
+                    <span class="summary-value">{{SUBTOTAL}}</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Shipping</span>
+                    <span class="summary-value">{{SHIPPING}}</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Tax</span>
+                    <span class="summary-value">{{TAX}}</span>
+                </div>
+                <div class="summary-row total">
+                    <span class="summary-label">Total Amount</span>
+                    <span class="summary-value">{{TOTAL}}</span>
+                </div>
+            </div>
+
+            <div class="shipping-info">
+                <div class="info-block">
+                    <div class="info-label">Shipping To</div>
+                    <div class="info-content">
+                        {{CUSTOMER_NAME}}<br>
+                        {{SHIPPING_ADDRESS}}<br>
+                        {{SHIPPING_CITY}}, {{SHIPPING_STATE}} {{SHIPPING_ZIP}}<br>
+                        {{SHIPPING_COUNTRY}}
+                    </div>
+                </div>
+                <div class="info-block">
+                    <div class="info-label">Billing Address</div>
+                    <div class="info-content">
+                        {{BILLING_NAME}}<br>
+                        {{BILLING_ADDRESS}}<br>
+                        {{BILLING_CITY}}, {{BILLING_STATE}} {{BILLING_ZIP}}<br>
+                        {{BILLING_COUNTRY}}
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <a href="{{TRACK_ORDER_URL}}" class="button">Track Shipment</a>
+                <a href="{{VIEW_ORDER_URL}}" class="button button-secondary">View Order</a>
+            </div>
+
+            <p style="text-align: center; font-size: 13px; color: #999;">
+                Estimated delivery: {{DELIVERY_DATE}}
+            </p>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2025 CODEBYHWEB. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#">Twitter</a>
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+            </div>
+            <p style="margin-top: 15px;">
+                <a href="{{UNSUBSCRIBE_URL}}" style="color: #999;">Unsubscribe</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

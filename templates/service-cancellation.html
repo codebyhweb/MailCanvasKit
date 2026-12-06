@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Cancellation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #f8f9fa;
+            color: #495057;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+        .header {
+            background: #495057;
+            color: #ffffff;
+            padding: 40px 35px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .header p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 40px 35px;
+        }
+        .confirmation-box {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 6px;
+            border-left: 4px solid #6c757d;
+            margin-bottom: 30px;
+        }
+        .confirmation-text {
+            font-size: 13px;
+            color: #495057;
+            line-height: 1.8;
+        }
+        .confirmation-text strong {
+            color: #212529;
+            font-weight: 600;
+        }
+        .details-section {
+            margin-bottom: 30px;
+        }
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e9ecef;
+            font-size: 13px;
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        .detail-label {
+            color: #6c757d;
+            font-weight: 600;
+        }
+        .detail-value {
+            color: #212529;
+            font-weight: 600;
+        }
+        .important-info {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        .important-title {
+            color: #856404;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+        .important-list {
+            font-size: 13px;
+            color: #856404;
+        }
+        .important-list li {
+            margin-bottom: 8px;
+            margin-left: 20px;
+        }
+        .refund-section {
+            background: #e7f3ff;
+            border: 1px solid #b3d9ff;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        .refund-title {
+            color: #003d99;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+        .refund-text {
+            font-size: 13px;
+            color: #003d99;
+            line-height: 1.8;
+        }
+        .feedback-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 6px;
+            margin: 25px 0;
+        }
+        .feedback-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 12px;
+        }
+        .feedback-question {
+            font-size: 13px;
+            color: #495057;
+            margin-bottom: 12px;
+        }
+        .feedback-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .feedback-btn {
+            padding: 8px 16px;
+            border: 1px solid #dee2e6;
+            background: #ffffff;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #495057;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .feedback-btn:hover {
+            background: #e9ecef;
+            border-color: #adb5bd;
+        }
+        .next-steps {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 6px;
+            margin: 25px 0;
+        }
+        .steps-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 15px;
+        }
+        .step {
+            display: flex;
+            margin-bottom: 12px;
+        }
+        .step-num {
+            background: #495057;
+            color: #ffffff;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        .step-text {
+            font-size: 13px;
+            color: #495057;
+            padding-top: 2px;
+        }
+        .cta-section {
+            text-align: center;
+            margin: 35px 0;
+        }
+        .button {
+            display: inline-block;
+            background: #495057;
+            color: #ffffff;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 13px;
+            margin: 8px;
+        }
+        .button:hover {
+            background: #3a4249;
+        }
+        .button-secondary {
+            background: transparent;
+            border: 2px solid #495057;
+            color: #495057;
+        }
+        .button-secondary:hover {
+            background: #495057;
+            color: #ffffff;
+        }
+        .contact-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 6px;
+            text-align: center;
+            margin: 25px 0;
+            font-size: 12px;
+        }
+        .contact-info p {
+            margin-bottom: 8px;
+            color: #495057;
+        }
+        .footer {
+            background: #f8f9fa;
+            padding: 30px 35px;
+            text-align: center;
+            font-size: 11px;
+            color: #6c757d;
+            border-top: 1px solid #e9ecef;
+        }
+        .footer a {
+            color: #495057;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Service Cancelled</h1>
+            <p>Your {{SERVICE_NAME}} subscription has been cancelled</p>
+        </div>
+
+        <div class="content">
+            <div class="confirmation-box">
+                <div class="confirmation-text">
+                    Your cancellation request has been processed. Your account and all associated data will remain accessible until <strong>{{FINAL_ACCESS_DATE}}</strong>.
+                </div>
+            </div>
+
+            <div class="details-section">
+                <div class="section-title">Cancellation Details</div>
+                <div class="detail-row">
+                    <span class="detail-label">Service</span>
+                    <span class="detail-value">{{SERVICE_NAME}}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Account Email</span>
+                    <span class="detail-value">{{ACCOUNT_EMAIL}}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Cancelled On</span>
+                    <span class="detail-value">{{CANCELLATION_DATE}}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Final Access</span>
+                    <span class="detail-value">{{FINAL_ACCESS_DATE}}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Subscription ID</span>
+                    <span class="detail-value">{{SUBSCRIPTION_ID}}</span>
+                </div>
+            </div>
+
+            {{#SHOW_REFUND_INFO}}
+            <div class="refund-section">
+                <div class="refund-title">Refund Information</div>
+                <div class="refund-text">
+                    {{REFUND_MESSAGE}}<br><br>
+                    <strong>Refund Amount:</strong> {{REFUND_AMOUNT}}<br>
+                    <strong>Processing Time:</strong> {{REFUND_TIMELINE}}<br>
+                    <strong>Refund Method:</strong> {{REFUND_METHOD}}
+                </div>
+            </div>
+            {{/SHOW_REFUND_INFO}}
+
+            <div class="important-info">
+                <div class="important-title">Important Information</div>
+                <ul class="important-list">
+                    <li>Your data will be permanently deleted after {{FINAL_ACCESS_DATE}}</li>
+                    <li>Unused credits cannot be refunded</li>
+                    <li>Re-activation requires a new subscription</li>
+                    <li>Access to all features is now disabled</li>
+                </ul>
+            </div>
+
+            <div class="next-steps">
+                <div class="steps-title">Before You Go</div>
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-text"><strong>Download your data</strong> - Export any important files or information</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-text"><strong>Cancel integrations</strong> - Disconnect any third-party services</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-text"><strong>Backup documents</strong> - Save any projects or documents</div>
+                </div>
+            </div>
+
+            <div class="feedback-section">
+                <div class="feedback-title">Help Us Improve</div>
+                <div class="feedback-question">What was the main reason for cancellation?</div>
+                <div class="feedback-buttons">
+                    <a href="{{FEEDBACK_COST_URL}}" class="feedback-btn">Too Expensive</a>
+                    <a href="{{FEEDBACK_FEATURES_URL}}" class="feedback-btn">Missing Features</a>
+                    <a href="{{FEEDBACK_SUPPORT_URL}}" class="feedback-btn">Poor Support</a>
+                    <a href="{{FEEDBACK_OTHER_URL}}" class="feedback-btn">Other Reason</a>
+                </div>
+            </div>
+
+            <div class="contact-info">
+                <p><strong>Need Help?</strong></p>
+                <p>Email: <a href="mailto:{{SUPPORT_EMAIL}}" style="color: #495057;">{{SUPPORT_EMAIL}}</a></p>
+                <p>Phone: {{SUPPORT_PHONE}}</p>
+            </div>
+
+            <div class="cta-section">
+                <a href="{{REACTIVATE_URL}}" class="button button-secondary">Reactivate Service</a>
+            </div>
+
+            <p style="text-align: center; font-size: 12px; color: #6c757d;">
+                We're sorry to see you go. We'd love to help if there's anything we can do to improve.
+            </p>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2025 CODEBYHWEB. All rights reserved.</p>
+            <p style="margin-top: 10px;">
+                <a href="{{PRIVACY_URL}}">Privacy</a> | 
+                <a href="{{TERMS_URL}}">Terms</a> | 
+                <a href="{{UNSUBSCRIBE_URL}}">Unsubscribe</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
