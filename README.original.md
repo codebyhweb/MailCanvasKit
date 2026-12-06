@@ -1,11 +1,11 @@
-# EmailTemplateKit - Reusable HTML Email Templates
+# MailCanvasKit - Reusable HTML Email Templates
 
-A professional, responsive, and ready-to-use HTML email template kit with **35 premium templates**. Includes multiple template variations with modern design patterns and best practices for email marketing. All templates feature a unified blue/white color scheme and CODEBYHWEB branding.
+A professional, responsive, and ready-to-use HTML email template kit with **35 premium templates**. Includes multiple template variations with modern design patterns and best practices for email marketing. All templates feature a unified blue/white color scheme and PIXELFORGE STUDIO branding.
 
 ## 📁 Project Structure
 
 ```
-EmailTemplateKit/
+MailCanvasKit/
 ├── templates/              # Email template files (35 templates)
 │   ├── base.html          # Base template with structure
 │   ├── welcome.html       # Welcome/onboarding email
@@ -1044,6 +1044,6 @@ For issues or questions:
 
 **Created:** December 2025
 **Version:** 4.0.0
-**Author:** CODEBYHWEB
-**Repository:** https://github.com/codebyhweb/EmailTemplateKit
+**Author:** PIXELFORGE STUDIO
+**Repository:** https://github.com/pixelforge-studio/MailCanvasKit
 **Templates:** 35 Professional Email Templates with Blue/White Design System

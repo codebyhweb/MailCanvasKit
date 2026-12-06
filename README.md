@@ -1,4 +1,4 @@
-# EmailTemplateKit
+# MailCanvasKit
 
 > 35 production-ready responsive HTML email templates. No build step, no dependencies.
 
@@ -29,7 +29,7 @@ Every template is table-based and tested against the constraints of Outlook, Gma
 ## Project Structure
 
 ```
-EmailTemplateKit/
+MailCanvasKit/
 ├── `templates/` — 35 HTML templates plus a base layout
 ├── `assets/` — shared images and styles
 ├── `utilities/` — helper scripts
@@ -38,7 +38,7 @@ EmailTemplateKit/
 ## Getting Started
 
 ```bash
-git clone https://github.com/codebyhweb/EmailTemplateKit
+git clone https://github.com/pixelforge-studio/MailCanvasKit
 ```
 
 ```
@@ -57,4 +57,4 @@ MIT — see [LICENSE](LICENSE).
 
 ---
 
-Built by [CodeByHWeb](https://github.com/codebyhweb).
+Built by [Pixelforge Studio](https://github.com/pixelforge-studio).

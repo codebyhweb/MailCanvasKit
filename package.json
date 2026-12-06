@@ -1,8 +1,8 @@
 {
-  "name": "EmailTemplateKit",
+  "name": "MailCanvasKit",
   "version": "4.0.0",
   "description": "Professional, responsive HTML email templates for transactional and marketing emails",
-  "author": "CODEBYHWEB",
+  "author": "PIXELFORGE STUDIO",
   "license": "MIT",
   "keywords": [
     "email",
@@ -14,7 +14,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/codebyhweb/EmailTemplateKit"
+    "url": "https://github.com/pixelforge-studio/MailCanvasKit"
   },
   "templates": {
     "base": "templates/base.html",
